@@ -1,0 +1,33 @@
+{
+ "cases": 3001,
+ "browser reading right": 3001,
+ "kinds": {
+  "same": 3001
+ },
+ "found, missed, false alarm, rightly quiet": {
+  "hosttwist": [
+   0,
+   0,
+   0,
+   3001
+  ],
+  "odd signs": [
+   0,
+   0,
+   21,
+   2980
+  ],
+  "strict pattern": [
+   0,
+   0,
+   0,
+   3001
+  ],
+  "tidy and ask again": [
+   0,
+   0,
+   0,
+   3001
+  ]
+ }
+}

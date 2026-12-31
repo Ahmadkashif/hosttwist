@@ -1,0 +1,25 @@
+[project]
+name = "hosttwist"
+version = "0.1.0"
+description = "Finds web addresses that a browser and Python read as different hosts"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["idna>=3.10"]
+
+[project.scripts]
+hosttwist = "hosttwist.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hosttwist"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

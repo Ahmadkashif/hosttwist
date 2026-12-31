@@ -1,0 +1,4 @@
+{"measured": "2026-12-31", "python": "3.12.3", "node": "24.15.0",
+ "test": {"n": 500, "twisted": 157, "found": {"hosttwist": [157, 0], "strict": [157, 319], "odd": [142, 265], "tidy": [130, 73]}},
+ "fuzz": {"n": 20000, "twisted": 8441, "agree": 19983, "found": {"hosttwist": [8436, 9], "strict": [8441, 11204], "odd": [8379, 10923], "tidy": [7852, 4187]}},
+ "links": {"n": 3001, "twisted": 0, "found": {"hosttwist": [0, 0], "strict": [0, 0], "odd": [0, 21], "tidy": [0, 0]}}}
