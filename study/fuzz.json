@@ -1,0 +1,37 @@
+{
+ "cases": 20000,
+ "browser reading right": 19983,
+ "kinds": {
+  "same": 11559,
+  "only browser": 3014,
+  "other spelling": 2426,
+  "other host": 1238,
+  "only python": 1763
+ },
+ "found, missed, false alarm, rightly quiet": {
+  "hosttwist": [
+   8436,
+   5,
+   9,
+   11550
+  ],
+  "odd signs": [
+   8379,
+   62,
+   10923,
+   636
+  ],
+  "strict pattern": [
+   8441,
+   0,
+   11204,
+   355
+  ],
+  "tidy and ask again": [
+   7852,
+   589,
+   4187,
+   7372
+  ]
+ }
+}

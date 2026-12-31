@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hosttwist</title>
+<style>
+:root{--blue:#00539f;--green:#006b4f;--ink:#1b2430;--soft:#535f6d;--line:#cfd6dd;--stop:#b3261e;--amber:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Overpass,"Highway Gothic","DejaVu Sans Condensed","Arial Narrow",Arial,sans-serif;font-stretch:condensed}
+main,header,footer{max-width:1040px;margin:0 auto;padding:0 24px}
+header{padding-top:40px;text-align:center}
+h1{font-size:clamp(30px,5.2vw,50px);line-height:1.12;margin:0 auto 12px;max-width:22ch;font-weight:700}
+header p{margin:0 auto 8px;max-width:62ch}
+.stage{margin:12px 0 0;text-align:center}
+.url{display:block;width:fit-content;margin:0 auto;max-width:100%;border:3px solid var(--ink);border-radius:8px;padding:12px 20px;font:700 clamp(17px,2.7vw,27px)/1.35 ui-monospace,"DejaVu Sans Mono",Menlo,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.url mark{background:var(--amber);color:inherit;border-radius:3px;padding:0 2px}
+.base{color:var(--soft);min-height:1.6em;margin:0 0 6px}
+.fork{display:block;width:100%;height:92px;margin:0}
+.fork path{fill:none;stroke:var(--ink);stroke-width:13;stroke-linecap:butt}.fork .dash{stroke:#fff;stroke-width:2;stroke-dasharray:11 9}
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.sign{color:#fff;padding:20px 58px 22px;min-height:124px;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.sign span{font-size:17px}.sign strong{font-size:clamp(21px,3.1vw,33px);line-height:1.2}
+.b{background:var(--green);clip-path:polygon(38px 0,100% 0,100% 100%,38px 100%,0 50%)}
+.p{background:var(--blue);clip-path:polygon(0 0,calc(100% - 38px) 0,100% 50%,calc(100% - 38px) 100%,0 100%)}
+.sign.no{background:var(--stop)}
+.why{min-height:5.4em;margin:18px auto 0;max-width:66ch;font-size:18px}
+.why p{margin:0 0 4px}.live{color:var(--soft);font-size:16px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.pick button{width:100%;height:100%;text-align:left;font:15px/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,monospace;color:var(--ink);background:#fff;border:1px solid var(--line);border-left:6px solid var(--line);padding:9px 11px;cursor:pointer;overflow-wrap:anywhere}
+.pick button[aria-pressed=true]{border-color:var(--ink);background:#f1f4f7}
+.pick small{display:block;font:15px/1.4 Overpass,"DejaVu Sans Condensed","Arial Narrow",Arial,sans-serif;color:var(--soft)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section{margin:56px 0 0}h2{font-size:27px;margin:0 0 10px}section p{max-width:68ch;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;margin:16px 0}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;font-weight:400;vertical-align:bottom}
+th:first-child{text-align:left}thead th{color:var(--soft)}tbody tr:first-child>*{font-weight:700}
+footer{margin-top:44px;margin-bottom:56px;color:var(--soft);font-size:15px}
+@media(max-width:680px){.signs{grid-template-columns:1fr;gap:10px}.fork{height:16px}.fork .side{display:none}.pick{grid-template-columns:1fr}.sign{padding:16px 46px;min-height:96px}
+table,tbody,tr{display:block}thead{display:none}tr{padding:12px 0;border-bottom:1px solid var(--line)}th:first-child{display:block;border:0;padding:0 0 4px;font-weight:700}td{display:flex;justify-content:space-between;gap:16px;border:0;padding:2px 0}td::before{content:attr(data-l);color:var(--soft);font-weight:400;text-align:left}}
+</style></head><body>
+<header><h1>One address, two places</h1>
+<p>Your program checks a link with Python and finds it harmless. Then a person clicks it, and the browser goes somewhere else. hosttwist reads an address by both sets of rules and points out where they part.</p></header>
+<main><div class="stage" aria-live="polite"><p class="base" id="base"></p><div class="url" id="url"></div>
+<svg class="fork" viewBox="0 0 1000 92" preserveAspectRatio="none" aria-hidden="true"><path class="side" d="M500 0V26C500 62 250 40 250 92M500 0V26C500 62 750 40 750 92"/><path class="side dash" d="M500 0V26C500 62 250 40 250 92M500 0V26C500 62 750 40 750 92"/></svg>
+<div class="signs"><div class="sign b" id="sb"><span>A browser goes to</span><strong id="b"></strong></div><div class="sign p" id="sp"><span>Python reads</span><strong id="p"></strong></div></div>
+<div class="why" id="why"></div></div>
+<ul class="pick" id="pick" aria-label="Addresses"></ul>
+<section><h2>Are the browser rules right?</h2><p id="live"></p>
+<p>The rules were written with one half of these cases in view. The other half, 500 cases, was set aside and scored once: 500 right.</p>
+<p>A real browser is not always true to the standard. Chrome 158 gave the same answer as hosttwist for 950 of these 987 cases and for 19,770 of 20,000 random addresses. It mostly differs by accepting what it should refuse, such as a space inside the host. For ordinary links they agreed on all 3,001.</p></section>
+<section><h2>Does it find the twisted ones?</h2>
+<p>"Found" counts addresses that Python and a browser read differently. A false alarm is a warning where both agree. The random addresses were judged by Node 24.15.0, which has the same kind of address reader as a browser.</p>
+<table><thead><tr id="h"></tr></thead><tbody id="t"></tbody></table>
+<p>If your program may refuse every address that is not plain, do that. The strict pattern misses nothing and needs one line. hosttwist is for when you must accept unusual addresses, or want to know what went wrong. The test cases and random addresses are odd on purpose, so these numbers don't say how common such links are.</p>
+<p>The standard was changed for some broken "xn--" names, and Node still follows the older rule. That explains all 17 random addresses where the two gave a different answer.</p></section>
+<section><h2>What it doesn't do</h2><p>It never opens an address, so it can't see redirects, and it doesn't know if a site is dangerous. It compares a browser with Python's urllib.parse only. Other languages have their own surprises. It uses fixed rules, and no language model.</p></section></main>
+<footer>Test cases: Web Platform Tests, 3-Clause BSD License. Rules: URL Standard, WHATWG, read 2026-12-31. The example addresses are made up and use reserved names. Python 3.12.3.</footer>
+<script>
+const D={"examples":[{"url":"https://evil.example\\@good.example/","kind":"other host","browser":"evil.example","python":"good.example","why":["A browser treats \\ like /. Python treats it as an ordinary letter."],"base":null},{"url":"/\\evil.example","kind":"other host","browser":"evil.example","python":"good.example","why":["A browser treats \\ like /. Python treats it as an ordinary letter."],"base":"https://good.example/login"},{"url":"///evil.example","kind":"other host","browser":"evil.example","python":"good.example","why":["A browser does not mind too few or too many slashes after the scheme. Python needs exactly two."],"base":"https://good.example/login"},{"url":"https:evil.example/","kind":"only browser","browser":"evil.example","python":"","why":["A browser does not mind too few or too many slashes after the scheme. Python needs exactly two."],"base":null},{"url":"http://2130706433/","kind":"other spelling","browser":"127.0.0.1","python":"2130706433","why":["A browser reads this number as an IPv4 address. Python keeps the text."],"base":null},{"url":"http://ev%69l.example/","kind":"other spelling","browser":"evil.example","python":"ev%69l.example","why":["A browser turns codes such as %61 back into letters inside the host. Python leaves them."],"base":null},{"url":"http://\uff45\uff56\uff49\uff4c.example/","kind":"other spelling","browser":"evil.example","python":"\uff45\uff56\uff49\uff4c.example","why":["A browser changes look-alike characters, such as full-width letters, into plain ones. Python keeps them."],"base":null},{"url":"http://127.0.0.256/","kind":"only python","browser":null,"python":"127.0.0.256","why":["A browser refuses it: a number in the IPv4 address is too large."],"base":null},{"url":"https://good.example/path@evil.example","kind":"same","browser":"good.example","python":"good.example","why":[],"base":null}],"kinds":{"same":670,"other host":34,"other spelling":58,"only browser":52,"only python":173},"right":987,"n":987,"results":{"measured":"2026-12-31","python":"3.12.3","node":"24.15.0","test":{"n":500,"twisted":157,"found":{"hosttwist":[157,0],"strict":[157,319],"odd":[142,265],"tidy":[130,73]}},"fuzz":{"n":20000,"twisted":8441,"agree":19983,"found":{"hosttwist":[8436,9],"strict":[8441,11204],"odd":[8379,10923],"tidy":[7852,4187]}},"links":{"n":3001,"twisted":0,"found":{"hosttwist":[0,0],"strict":[0,0],"odd":[0,21],"tidy":[0,0]}}}},$=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
+const K={'same':'Same host, although it looks odd','other host':'Two different hosts','other spelling':'Same host, other spelling','only browser':'Only a browser finds a host','only python':'A browser refuses it'};
+function show(x){[...$('pick').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',D.examples[i]===x));
+ $('url').replaceChildren(...x.url.split(/(\\|%[0-9a-f]{2}|\/\/\/|256|[\uff00-\uffef]+|https:(?!\/)|2130706433)/i).filter(Boolean).map((s,i)=>x.kind!=='same'&&/^(\\|%..|\/\/\/|256|[\uff00-\uffef]+|https:|2130706433)$/i.test(s)&&!(s==='https:'&&!x.url.startsWith('https:e'))?el('mark',s):document.createTextNode(s)));
+ $('base').textContent=x.base?'found on the page '+x.base:'';
+ $('b').textContent=x.browser===null?'nowhere, it refuses':x.browser;$('sb').classList.toggle('no',x.browser===null);
+ $('p').textContent=x.python===null?'an error':x.python||'no host at all';$('sp').classList.toggle('no',!x.python);
+ let live;try{live=new URL(x.url,x.base||undefined).hostname}catch{live=null}
+ $('why').replaceChildren(...(x.why.length?x.why:['Both read the same host. The @ comes after the first slash, so it is only part of the path.']).map(w=>el('p',w)),
+  el('p',live===x.browser?'Your own browser just gave the same answer: '+(live===null?'refused.':live):'Your own browser gives another answer: '+(live===null?'refused.':live),'live'))}
+D.examples.forEach(x=>{const l=el('li'),b=el('button',x.url);b.append(el('small',K[x.kind]));b.onclick=()=>show(x);l.append(b);$('pick').append(l)});show(D.examples[0]);
+$('live').textContent=`When this page was made, the tool read all ${D.n} cases of the public Web Platform Tests, the set that browser makers use. It gave the expected host, or the expected refusal, in ${D.right===D.n?"all of them":D.right}. In ${D.n-D.kinds.same} of them Python saw something else.`;
+const R=D.results,H=['Method',`Found, ${R.test.n} cases set aside`,'False alarms',`Found, ${R.fuzz.n.toLocaleString('en')} random addresses`,'False alarms',`False alarms, ${R.links.n.toLocaleString('en')} ordinary links`];H.forEach(x=>$('h').append(el('th',x)));
+for(const [k,n] of [['hosttwist','hosttwist'],['strict','Refuse all but plain addresses'],['odd','Look for odd signs'],['tidy','Tidy it, then ask Python again']]){const r=el('tr');r.append(el('th',n));
+ [`${R.test.found[k][0]} of ${R.test.twisted}`,R.test.found[k][1],`${R.fuzz.found[k][0].toLocaleString('en')} of ${R.fuzz.twisted.toLocaleString('en')}`,R.fuzz.found[k][1].toLocaleString('en'),R.links.found[k][1]].forEach((v,i)=>{const d=el('td',v);d.dataset.l=H[i+1];r.append(d)});$('t').append(r)}
+</script></body></html>
